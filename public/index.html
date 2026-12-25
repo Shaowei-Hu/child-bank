@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Child Bank</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐷</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Child Bank</h1>
+    <label class="currency">Currency <select id="currency"></select></label>
+  </header>
+  <nav id="tabs" aria-label="Children"></nav>
+  <main id="main"></main>
+
+  <dialog id="money-dialog" aria-labelledby="money-title">
+    <form id="money-form">
+      <h2 id="money-title"></h2>
+      <label>Amount <input name="amount" type="number" inputmode="decimal" min="0.01" max="1000000" step="0.01" required></label>
+      <label>What for? <input name="note" maxlength="80" placeholder="Optional" autocomplete="off"></label>
+      <label>Date <input name="date" type="date" min="2000-01-01" required></label>
+      <p class="error" role="alert"></p>
+      <div class="actions">
+        <button type="button" class="quiet" data-close>Cancel</button>
+        <button class="primary" id="money-submit"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="child-dialog" aria-labelledby="child-title">
+    <form id="child-form">
+      <h2 id="child-title"></h2>
+      <label>Name <input name="name" maxlength="30" required autocomplete="off"></label>
+      <fieldset>
+        <legend>Picture</legend>
+        <div id="emojis" class="emojis"></div>
+      </fieldset>
+      <label>Interest each month (%)
+        <input name="rate" type="number" inputmode="decimal" min="0" max="100" step="0.01" required>
+        <small id="rate-hint"></small>
+      </label>
+      <div class="pair">
+        <label>Saving for <input name="goalName" maxlength="40" placeholder="Optional" autocomplete="off"></label>
+        <label>It costs <input name="goalAmount" type="number" inputmode="decimal" min="0.01" max="1000000" step="0.01"></label>
+      </div>
+      <p class="error" role="alert"></p>
+      <div class="actions">
+        <button type="button" class="danger" id="delete-child">Delete account</button>
+        <button type="button" class="quiet" data-close>Cancel</button>
+        <button class="primary" id="child-submit"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

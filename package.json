@@ -1,0 +1,12 @@
+{
+  "name": "child-bank",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A pocket-money bank for kids, with monthly interest",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=18" }
+}
