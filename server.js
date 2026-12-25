@@ -10,7 +10,7 @@ const FILES = {
   '/app.js': ['app.js', 'text/javascript; charset=utf-8'],
   '/style.css': ['style.css', 'text/css; charset=utf-8'],
 };
-const CURRENCIES = ['USD', 'EUR', 'GBP', 'CNY', 'CAD', 'AUD', 'CHF', 'SGD'];
+const CURRENCIES = ['EUR', 'USD', 'GBP', 'CNY', 'CAD', 'AUD', 'CHF', 'SGD'];
 
 class UserError extends Error {
   constructor(message, status = 400) {
@@ -71,7 +71,7 @@ function createApp({ dataFile, today = localToday }) {
     try {
       raw = fs.readFileSync(dataFile, 'utf8');
     } catch (err) {
-      if (err.code === 'ENOENT') return { currency: 'USD', children: [] };
+      if (err.code === 'ENOENT') return { currency: 'EUR', children: [] };
       throw err;
     }
     return JSON.parse(raw);
