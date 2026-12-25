@@ -21,6 +21,12 @@ Then open http://localhost:3000. To use another port: `PORT=3001 npm start`.
 - The app does not need to be running on the 1st. Missed months are added when you next open it.
 - If you add or remove an old entry, the interest is worked out again.
 
+## Showing compound interest
+
+"The magic of compound interest" on each child's page shows ten years of growth. Move the
+slider to watch it. It compares leaving the interest in with taking it out every month.
+Trying other numbers there does not change the account.
+
 ## Your data
 
 Everything is in `data/bank.json`. Copy that file to make a backup. Git ignores it.

@@ -10,6 +10,10 @@
   --coin-soft: #fff4d1;
   --in: #17734a;
   --out: #b23a2e;
+  /* Chart colours, checked for colour-blind readers. */
+  --part-start: #2f5fc4;
+  --part-plain: #e8a200;
+  --part-extra: #c2417c;
 }
 
 * { box-sizing: border-box; }
@@ -52,7 +56,7 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 main { display: grid; grid-template-columns: 3fr 2fr; gap: 20px; }
 main > * { min-width: 0; }
 .side { display: grid; gap: 20px; }
-.passbook, .welcome { grid-column: 1 / -1; }
+.passbook, .magic, .welcome { grid-column: 1 / -1; }
 
 .card { background: var(--card); border-radius: 18px; padding: 22px; overflow-wrap: anywhere; }
 .card > * + * { margin-top: 12px; }
@@ -91,11 +95,42 @@ th:last-child { width: 44px; }
 .welcome p { max-width: 46ch; margin-inline: auto; }
 .big-emoji { font-size: 4rem; line-height: 1; }
 
+.magic > p:first-of-type { max-width: 65ch; }
+.magic-controls { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 16px 24px; align-items: end; }
+.years input { width: 100%; height: 46px; margin: 0; accent-color: var(--cover); }
+.magic-story { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; padding-block: 8px; }
+.magic h3 { margin: 0; font-size: 1rem; }
+.result { font-size: 2rem; font-weight: 700; line-height: 1.25; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.legend dt { display: flex; align-items: center; gap: 8px; font-size: .9rem; color: var(--muted); }
+.legend dd { margin: 0; padding-left: 22px; font-weight: 700; }
+.swatch { width: 14px; height: 14px; border-radius: 4px; }
+.start { background: var(--part-start); }
+.plain { background: var(--part-plain); }
+.extra { background: var(--part-extra); }
+.chart { position: relative; height: 260px; margin: 40px 0 0 60px !important; }
+.gridline { position: absolute; inset-inline: 0; border-top: 1px solid var(--line); }
+.gridline span { position: absolute; right: 100%; top: -.75em; padding-right: 10px; font-size: .85rem; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bars { position: absolute; inset: 0; display: flex; }
+.bar { position: relative; flex: 1; min-width: 0; display: flex; justify-content: center; align-items: flex-end; cursor: pointer; }
+.stack { position: relative; width: 24px; max-width: 70%; display: flex; flex-direction: column; gap: 2px; }
+.part { flex-basis: 0; min-height: 0; }
+.stack > .part:first-child, .cap + .part { border-radius: 4px 4px 0 0; }
+.later .stack { opacity: .25; }
+.cap { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); padding-bottom: 4px; font-weight: 700; white-space: nowrap; }
+.tick { position: absolute; top: 100%; padding-top: 6px; font-size: .9rem; color: var(--muted); }
+.chosen .tick { color: var(--ink); font-weight: 700; }
+.axis-title { margin-top: 36px !important; text-align: center; font-size: .9rem; color: var(--muted); }
+summary { cursor: pointer; font-weight: 600; }
+.scroll { overflow-x: auto; }
+.scroll th { white-space: normal; vertical-align: bottom; }
+.scroll th:first-child, .scroll td:first-child { white-space: nowrap; overflow-wrap: normal; }
+
 dialog { border: 0; border-radius: 18px; padding: 24px; width: min(460px, calc(100vw - 32px)); color: var(--ink); }
 dialog::backdrop { background: rgb(29 43 79 / .55); }
 form { display: grid; gap: 16px; }
 label { display: grid; gap: 4px; font-weight: 600; min-width: 0; }
-input:not([type="radio"]) { width: 100%; padding: 10px 12px; border: 1px solid #8391ad; border-radius: 10px; background: #fff; }
+input:not([type="radio"], [type="range"]) { width: 100%; padding: 10px 12px; border: 1px solid #8391ad; border-radius: 10px; background: #fff; }
 small { font-weight: 400; color: var(--muted); }
 .inline { grid-template-columns: 1fr 110px; align-items: center; gap: 12px; font-weight: 400; }
 .pair { display: grid; grid-template-columns: 3fr 2fr; gap: 12px; }
@@ -115,6 +150,9 @@ form .error:empty { display: none; }
   body { padding: 16px 12px 48px; }
   main { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .after { display: none; }
+  .magic-controls, .magic-story { grid-template-columns: minmax(0, 1fr); }
+  .cap { font-size: .9rem; }
+  .bar:last-child .cap { left: auto; right: 0; transform: none; }
   .passbook { padding: 18px 12px; }
   th, td { padding: 10px 5px; }
   td.date { white-space: normal; width: 5.5em; }
